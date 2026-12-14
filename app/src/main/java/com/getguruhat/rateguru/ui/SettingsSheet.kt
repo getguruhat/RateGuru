@@ -100,7 +100,11 @@ fun SettingsSheet(
                     Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = p.secondary)
                 }
                 Divider()
-                Item("Source code", Modifier.clickable { uri.openUri("https://github.com/${BuildConfig.UPDATE_REPO}") }) {
+                Item("Privacy policy", Modifier.clickable { uri.openUri("https://guruhat.com/apps/rateguru/privacy/") }) {
+                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = p.secondary)
+                }
+                Divider()
+                Item("Source code",Modifier.clickable { uri.openUri("https://github.com/${BuildConfig.UPDATE_REPO}") }) {
                     Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = p.secondary)
                 }
                 Divider()
