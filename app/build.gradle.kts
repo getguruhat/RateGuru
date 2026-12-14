@@ -30,7 +30,10 @@ android {
     productFlavors {
         create("github") { dimension = "dist" }
         create("fdroid") { dimension = "dist" }
+        // Google Play: no updater (Play ships updates); new apps must target API 36.
+        create("play") { dimension = "dist"; targetSdk = 36 }
     }
+    sourceSets.getByName("play").java.srcDir("src/fdroid/java")
 
     // CI passes a permanent key (from GitHub secrets) so new builds install over old ones.
     // Without it, builds fall back to the throwaway debug key.
