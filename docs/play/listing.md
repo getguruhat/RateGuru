@@ -21,7 +21,7 @@ Mid-market rates, updated once a day, come from Exchange Rate API, with a mirror
 ## Graphics (this folder)
 - icon-512.png
 - feature-graphic.png (1024x500)
-- screenshot-1.png to screenshot-3.png (540x1080)
+- screenshot-1.png to screenshot-3.png (1080 px wide, phone screenshots with the status and navigation bars cropped)
 
 ## App content answers (check the wording in Play Console)
 - App or game: App. Price: Free
