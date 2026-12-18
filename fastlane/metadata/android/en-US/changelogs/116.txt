@@ -1,0 +1,1 @@
+Cleaner currency rows: the flag sits beside the code with the name underneath, and amounts use the full width instead of being cut off.
