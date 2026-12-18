@@ -31,6 +31,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -181,35 +182,37 @@ private fun CurrencyRow(state: ConverterState, code: String, height: Dp, onActiv
             Modifier.clip(RoundedCornerShape(10.dp)).clickable(onClick = onPick).padding(horizontal = 4.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(info.flag, fontSize = 26.sp)
-            Spacer(Modifier.width(10.dp))
+            // Flag and code sit side by side; the currency name runs underneath, starting under the flag.
             Column {
-                Text(code, color = p.label, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(info.flag, fontSize = 22.sp)
+                    Spacer(Modifier.width(8.dp))
+                    Text(code, color = p.label, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                }
                 Text(
                     info.name,
                     color = p.secondary,
                     fontSize = 12.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.width(96.dp),
+                    modifier = Modifier.width(120.dp),
                 )
             }
         }
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+            // Start big and shrink until the number fits the space available, instead of guessing by length.
+            var size by remember(text) { mutableStateOf(30f) }
             Text(
                 text,
                 color = if (active) p.accent else p.label,
-                fontSize = when {
-                    text.length > 18 -> 18.sp
-                    text.length > 14 -> 22.sp
-                    text.length > 10 -> 26.sp
-                    else -> 30.sp
-                },
+                fontSize = size.sp,
                 fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
                 maxLines = 1,
+                softWrap = false,
                 textAlign = TextAlign.End,
                 overflow = TextOverflow.Ellipsis,
+                onTextLayout = { if (it.hasVisualOverflow && size > 14f) size = (size - 1f).coerceAtLeast(14f) },
             )
             if (sub != null) Text(sub, color = p.secondary, fontSize = 13.sp, maxLines = 1)
         }
