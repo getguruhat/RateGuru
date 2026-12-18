@@ -11,15 +11,15 @@ RepoType: git
 Repo: https://github.com/getguruhat/RateGuru.git
 
 Builds:
-  - versionName: 0.1.15
-    versionCode: 115
-    commit: cef01ce230330900b6c3eae0e413abc63a7bff18
+  - versionName: 0.1.16
+    versionCode: 116
+    commit: 7bb63373c332214ca8ec89153fbef190050ae882
     subdir: app
     gradle:
       - fdroid
-    prebuild: sed -i -e 's/"0.1.0"/"0.1.15"/' build.gradle.kts
+    prebuild: sed -i -e 's/"0.1.0"/"0.1.16"/' build.gradle.kts
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
-CurrentVersion: 0.1.15
-CurrentVersionCode: 115
+CurrentVersion: 0.1.16
+CurrentVersionCode: 116
