@@ -53,7 +53,8 @@ android {
             stableSigning?.let { signingConfig = it }
         }
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             signingConfig = stableSigning ?: signingConfigs.getByName("debug")
         }
     }
